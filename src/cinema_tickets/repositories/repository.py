@@ -1,9 +1,12 @@
-﻿from pathlib import Path
 import sqlite3
 
-from models import Movie, Hall, Show, User, Ticket
+from ..models.movie import Movie
+from ..models.hall import Hall
+from ..models.show import Show
+from ..models.user import User
+from ..models.ticket import Ticket
+from ..db_config.connection import ROOT
 
-ROOT = Path(__file__).resolve().parents[1]
 MODELS = dict(movies=Movie, halls=Hall, shows=Show, users=User, tickets=Ticket)
 
 
@@ -51,4 +54,3 @@ class Repository:
             JOIN shows s ON s.id=t.show_id JOIN movies m ON m.id=s.movie_id
             JOIN halls h ON h.id=s.hall_id ORDER BY t.id
         """)
-

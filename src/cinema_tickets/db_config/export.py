@@ -1,10 +1,10 @@
-﻿import csv
+import csv
 import json
 import xml.etree.ElementTree as ET
 
 import yaml
 
-from repository import ROOT
+from .connection import ROOT
 
 
 def flatten(record, prefix=""):
@@ -49,4 +49,3 @@ def export_tickets(repo, folder=ROOT / "out"):
     ET.indent(root)
     ET.ElementTree(root).write(folder / "data.xml", encoding="utf-8", xml_declaration=True)
     return folder
-
