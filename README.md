@@ -85,50 +85,6 @@ flowchart LR
 
 Исходник диаграммы находится в [usecase.puml](docs/diagrams/usecase.puml).
 
-## ER-диаграмма
-
-Один фильм показывают на нескольких сеансах. Каждый сеанс проходит в одном зале. Через билет можно узнать сеанс, покупателя, место и сумму покупки. Первичный ключ (PK) определяет запись, внешний (FK) указывает на запись другой таблицы. Схема и начальные данные находятся в src/cinema_tickets/db_config/schema.sql и функции initialize в src/cinema_tickets/db_config/connection.py.
-
-```mermaid
-erDiagram
-    movies ||--o{ shows : "показывается"
-    halls ||--o{ shows : "принимает"
-    shows ||--o{ tickets : "включает"
-    users ||--o{ tickets : "покупает"
-    movies {
-        INTEGER id PK
-        TEXT title UK
-    }
-    halls {
-        INTEGER id PK
-        TEXT name UK
-        INTEGER capacity
-    }
-    shows {
-        INTEGER id PK
-        INTEGER movie_id FK
-        INTEGER hall_id FK
-        TEXT starts
-        INTEGER price
-    }
-    users {
-        INTEGER id PK
-        TEXT login UK
-        TEXT password_hash
-        TEXT role
-    }
-    tickets {
-        INTEGER id PK
-        INTEGER show_id FK
-        INTEGER user_id FK
-        INTEGER seat
-        INTEGER paid
-        INTEGER returned
-    }
-```
-
-[Исходник диаграммы](docs/diagrams/cinema.mmd)
-
 ## Алгоритмы работы кассы
 
 ### Продажа билета
@@ -150,17 +106,6 @@ erDiagram
 | [repositories](src/cinema_tickets/repositories) | Общие операции с записями и запрос билетов для экспорта |
 | [services](src/cinema_tickets/services) | Вход и регистрация, операции кассы, управление справочниками |
 | [db_config](src/cinema_tickets/db_config) | Создание базы, SQL-схема и экспорт |
-
-## Запуск
-
-В корне проекта выполните команды
-
-```powershell
-python -m pip install -r requirements.txt
-python src/main.py
-```
-
-При первом запуске появится cinema.db с двумя фильмами, залами, сеансами и билетами. Для демонстрации доступны логины viewer (зритель), cashier (кассир) и admin (администратор). У всех трёх пользователей пароль cinema. Регистрация создаёт зрителя.
 
 ## Покупка и возврат
 
