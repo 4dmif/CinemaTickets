@@ -52,7 +52,7 @@
 
 ## 6. Диаграмма участников (Use Case)
 
-Исходник Use Case диаграммы находится в [usecase.puml](docs/diagrams/usecase.puml). Изображение диаграммы можно добавить после подготовки скриншота.
+![Use Case диаграмма](docs/diagrams/usecase.svg)
 
 ## 7. ER-диаграмма
 
