@@ -70,22 +70,6 @@
 
 ![Алгоритм возврата билета](docs/diagrams/ticket%20refund.png)
 
-## 9. Структура проекта
-
-```text
-src/
-├── main.py
-└── cinema_tickets/
-    ├── models/
-    ├── repositories/
-    ├── services/
-    ├── db_config/
-    ├── menu.py
-    └── main.py
-docs/diagrams/
-requirements.txt
-```
-
-## 10. Экспорт данных
+## 9. Экспорт данных
 
 Администратор выбирает экспорт в консольном меню. Программа создаёт папку `out` и сохраняет `data.json`, `data.csv`, `data.xml` и `data.yaml`.
