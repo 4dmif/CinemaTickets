@@ -1,0 +1,35 @@
+﻿erDiagram
+    movies ||--o{ shows : "показывается"
+    halls ||--o{ shows : "принимает"
+    shows ||--o{ tickets : "включает"
+    users ||--o{ tickets : "покупает"
+    movies {
+        INTEGER id PK
+        TEXT title UK
+    }
+    halls {
+        INTEGER id PK
+        TEXT name UK
+        INTEGER capacity
+    }
+    shows {
+        INTEGER id PK
+        INTEGER movie_id FK
+        INTEGER hall_id FK
+        TEXT starts
+        INTEGER price
+    }
+    users {
+        INTEGER id PK
+        TEXT login UK
+        TEXT password_hash
+        TEXT role
+    }
+    tickets {
+        INTEGER id PK
+        INTEGER show_id FK
+        INTEGER user_id FK
+        INTEGER seat
+        INTEGER paid
+        INTEGER returned
+    }
