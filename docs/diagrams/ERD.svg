@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+<style>rect{fill:#f7f7f7;stroke:#333;stroke-width:2} text{font-family:Arial;font-size:16px;fill:#222}.title{font-weight:bold;font-size:20px} line{stroke:#555;stroke-width:2}</style>
+<rect x="30" y="40" width="220" height="150"/><text x="50" y="70" class="title">movies</text><text x="50" y="105">id INTEGER PK</text><text x="50" y="135">title TEXT</text>
+<rect x="30" y="380" width="220" height="150"/><text x="50" y="410" class="title">halls</text><text x="50" y="445">id INTEGER PK</text><text x="50" y="475">name TEXT</text><text x="50" y="505">capacity INTEGER</text>
+<rect x="430" y="210" width="250" height="190"/><text x="450" y="240" class="title">shows</text><text x="450" y="275">id INTEGER PK</text><text x="450" y="305">movie_id INTEGER FK</text><text x="450" y="335">hall_id INTEGER FK</text><text x="450" y="365">starts, price</text>
+<rect x="820" y="40" width="240" height="170"/><text x="840" y="70" class="title">users</text><text x="840" y="105">id INTEGER PK</text><text x="840" y="135">login, password_hash</text><text x="840" y="165">role TEXT</text>
+<rect x="820" y="380" width="240" height="180"/><text x="840" y="410" class="title">tickets</text><text x="840" y="445">id INTEGER PK</text><text x="840" y="475">show_id, user_id FK</text><text x="840" y="505">seat, paid, returned</text>
+<line x1="250" y1="115" x2="430" y2="270"/><line x1="250" y1="450" x2="430" y2="340"/><line x1="680" y1="320" x2="820" y2="470"/><line x1="940" y1="210" x2="940" y2="380"/>
+</svg>
